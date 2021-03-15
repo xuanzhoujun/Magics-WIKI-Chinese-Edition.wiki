@@ -1,4 +1,4 @@
-# Permissions 欺压百姓
+# Permissions 权限
 
 大多数Magic的权限都可以用于命令的使用，除少数只应该给管理员使用
 
@@ -50,39 +50,39 @@ Magic的权限遵从格式： "Magic.commands.\<命令\>.\<子命令\>". 例如:
 下面的权限默认OP有，可以跳过许多种检测:
 
 * Magic.bypass : 跳过大部分的限制检测
-* Magic.bypass_build : The player may cast spells that are otherwise build-restricted
-* Magic.bypass_break : The player may cast spells that are otherwise break-restricted
-* Magic.bypass_pvp : The player may cast spells that are otherwise PVP-restricted
-* Magic.bypass_restricted : The player may build with restricted materials
-* Magic.bypass_hidden : The player may see hidden spells in lists and tab-completion
-* Magic.override_bind: : The player may use wands bound to other players
-* Magic.bypass : The player may bypass other permission checks
-* Magic.wand.override_drop : The player may drop undroppable wands and put them in chests
-* Magic.wand.override_locked : The player may reconfigured locked wands
-* Magic.wand.override_stash : The player may place a bound wand into a chest
-* Magic.wand.use.protected : Player can use a wand with the "protected" flag set, meaning they are invincible
-* Magic.wand.use.powered : Player can use a wand with the "powered" flag set, meaning they bypass certain restrictions
+* Magic.bypass_build : 跳过技能释放时的建造限制检测
+* Magic.bypass_break : 通过技能释放时的方块破坏限制检测
+* Magic.bypass_pvp : 跳过PVP限制检测
+* Magic.bypass_restricted : 跳过限制的材料建造检测
+* Magic.bypass_hidden : 玩家可以在TAB补全和技能列表里面看到隐藏的技能
+* Magic.override_bind: : 玩家可以使用法杖绑定给其他玩家
+* Magic.bypass : 玩家跳过其他权限检测
+* Magic.wand.override_drop : 玩家可以跳过防丢弃法杖、放在箱子里面的检测
+* Magic.wand.override_locked : 玩家可以更改锁定的法杖的配置
+* Magic.wand.override_stash : 玩家可以把绑定的法杖放进箱子
+* Magic.wand.use.protected : 玩家可以使用带"protected"保护标志的设定,意味着法杖无敌化
+* Magic.wand.use.powered : 玩家可以使用带"powered"强度标志的设定,意味着跳过某些限制
 
-## Item Spawning Permissions
+## Item Spawning Permissions 物品生成权限
 
-* Magic.commands.mgive : Player can use /mgive to spawn any item
-* Magic.commands.wand : Player can use /wand to spawn wands
-* Magic.create.<name> : Player can use /wand or /mgive to get a specific wand. All wands are available by default.
-* -Magic.create.* : Negate this permission to use per-item/wand permissions for /wand and /mgive
+* Magic.commands.mgive : 可用 /mgive 生成任意物品
+* Magic.commands.wand : 可用 /wand 生成法杖
+* Magic.create.<name> : 可用 /wand 或 /mgive获取指定的法杖。所有的法杖都是默认可用的。
+* -Magic.create.* : 给负的权限以限制使用/wand和/mgive的权限
 
-## Wand Modification Permissions
+## Wand Modification Permissions 法杖修改权限
 
-These commands can be used to modify wand items
+这些权限可以修改法杖
 
-* Magic.commands.wand.describe : Player can use /wand describe to list information about a wand
-* Magic.commands.wand.add : Player can use /wand add to add spells and brushes to wands
+* Magic.commands.wand.describe : 可用 /wand describe 来显示法杖的信息
+* Magic.commands.wand.add :可用 /wand add to add spells and brushes to wands
 * Magic.commands.wand.add.spell.<spellname> : Player may add a specific spell to a wand. All spells are allowed by default.
 * Magic.commands.wand.add.material : Player may add a material to a wand. True by default.
 * Magic.commands.wand.bind : Player can bind a wand to themselves
 * Magic.commands.wand.unbind : Player can unbind a wand
-* Magic.commands.wand.remove : Player can use /wand remove to remove spells and brushes from a wand
-* Magic.commands.wand.create : Player can use /wand create to change an item into an empty wand
-* Magic.commands.wand.destroy : Player can use /wand destroy to turn a wand into a normal item
+* Magic.commands.wand.remove : 可用 /wand remove to remove spells and brushes from a wand
+* Magic.commands.wand.create : 可用 /wand create to change an item into an empty wand
+* Magic.commands.wand.destroy : 可用 /wand destroy to turn a wand into a normal item
 * Magic.commands.wand.delete : Player can use /wand delete to delete a saved wand template
 * Magic.commands.wand.enchant : Player can use /wand enchant to upgrade a wand randomly
 * Magic.commands.wand.name : Player can use /wand name to rename a wand
