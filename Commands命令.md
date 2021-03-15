@@ -1,39 +1,36 @@
-### Commands
+### Commands 命令
 
-The default permissions give several commands to ops. Try using tab-completion (e.g. /mgive <tab>) for in-game help.
+默认地，有几项命令的权限已经给予OP。试试看用TAB补全一下指令吧！(e.g. /mgive TAB) 查看游戏内的帮助
 
-See [The page on permissions](Permissions) for detailed permission information.
+请点开 [The page on permissions](https://github.com/elBukkit/MagicPlugin/wiki/Permissions)(Permissions权限) 以查看更多权限相关的细节
 
-#### Wand Commands
+#### Wand Commands 法杖命令
 
--   **/wand** : Create a new, empty wand.
--   **/wand \<name\>** : Create a new wand from one of the preset wands
-    defined in wands.yml
--   **/wand list** : List available wand templates from wands.yml
--   **/wand enchant \[#levels\]** : Randomly add spells and properties to a wand
--   **/wand add \<spell\>** : Add a new spell to the currently held
-    wand.
--   **/wand restore** : Restore a player's lost wands
--   **/wand organize** : Reorganize the spells on a wand
--   **/wand fill** : Fill a wand with all known (permissible) spells.
--   **/wand remove \<spell\>** : Remove a spell from the currently held
-    wand.
--   **/wand configure \<property\> \<value\>** : Configure wand
+-   **/wand** : 创建一个新的、空的法杖.
+-   **/wand \<名字\>** : 创建一个法杖，但是基于wands.yml中已经预设的法杖
+-   **/wand list** : 列出wands.yml中可用的法杖列表模版
+-   **/wand enchant \[#等级\]** : 随机添加技能和配置到法杖
+-   **/wand add \技能名\>** : 在手持的法杖上面添加一个技能
+-   **/wand restore** : 恢复玩家丢失的法杖
+-   **/wand organize** : 重构法杖上的技能
+-   **/wand fill** : 把所有已知的（而且有权限的）技能绑定到法杖上面
+-   **/wand remove \<技能名\>** : 清除当前手持法杖上全部技能
+-   **/wand configure \<属性\> \<数值\>** : Configure wand
     properties (see below)
--   **/wand upgrade \<property\> \<value\>** : Configure wand
+-   **/wand upgrade \<属性\> \<数值\>** : Configure wand
     properties, but never lower any values (see below)
--   **/wand override \<parameter\> \<value\>** : Change the way a wand casts a spell
+-   **/wand override \<parameter\> \<数值\>** : Change the way a wand casts a spell
 -   **/wand bind** : Bind a wand so that only you can hold it
 -   **/wand unbind** : Unbind a wand, including saved backups
--   **/wand save \<name\>** : Save a wand to a new configuration template
+-   **/wand save \<名字\>** : Save a wand to a new configuration template
 -   **/wand delete \<id\>** : Delete a saved wand template
--   **/wand combine \<wand\>** : Add a wand template to an existing wand
+-   **/wand combine \<法杖\>** : Add a wand template to an existing wand
     (upgrade it)
--   **/wand add brush \<material\>** : Add a new material to the
+-   **/wand add brush \<材质\>** : Add a new material to the
     currently held wand.
--   **/wand remove brush \<material\>** : Remove a material from the
+-   **/wand remove brush \<材质\>** : Remove a material from the
     currently held wand.
--   **/wand name \<name\>** : Name a wand (note that you can also rename
+-   **/wand name \<名字\>** : Name a wand (note that you can also rename
     a wand on an anvil)
 -   **/wand describe** : List all of a wand's properties, use with "configure"
 -   **/wand unlock** : Unlock a locked wand to make it editable. ("/wand
@@ -45,7 +42,7 @@ See [The page on permissions](Permissions) for detailed permission information.
 -   **/wand enchant xp : Add all of your XP levels (consuming the
     XP) to your wand. Can be used in command blocks for a leveling
     system.**
--   **/wandp \<player\> \<etc...\>** : Use /wand commands on a specific
+-   **/wandp \<玩家\> \<etc...\>** : Use /wand commands on a specific
     player.
 
 Wand configuration parameters for "configure" and "upgrade":
@@ -60,7 +57,7 @@ items like wands, spells and upgrades. It can also be used to give XP to
 players, which currently may be needed as a work-around to wands
 blocking XP given by the /xp command.
 
--   **/mgive [player] \<item\> [amount]** : The general, flexible format
+-   **/mgive [player] \<物品\> [数量]** : The general, flexible format
     of the command. The "item" is the only required parameter.
 -   **/mgive NathanWolf** elder : Give NathanWolf an Elder Wand
 -   **/mgive NathanWolf** sp 100 : Give NathanWolf 100 Skill Points
@@ -96,10 +93,10 @@ Please see the section on [Custom Items](CustomItems) for mitem command referenc
 -   **/magic commit** : Commit all changes (like casting "Commit" on all
     players)
 -   **/magic cancel** : Cancel all in-progress construction batches.
--   **/magic list [wands | automata | maps | tasks] \<player\>** : List
+-   **/magic list [wands | automata | maps | tasks] \<玩家\>** : List
     all lost wands, maps or automata. The "tasks" parameter can be used
     to check for runaway tasks in any plugin.
--   **/magic clean \<player\>** : Clear unowned lost wands, or a
+-   **/magic clean \<玩家\>** : Clear unowned lost wands, or a
     specific player's lost wands.
 -   **/magic clean ALL** : Clear all wands from all worlds.
 -   **/spells** : Lists all spells that a player knows about. A player
@@ -112,11 +109,11 @@ Please see the section on [Custom Items](CustomItems) for mitem command referenc
 
 The mage command can be used to check or modify specific player informatino.
 
--  **/mage check \<player\>** : Check permissions for a player given their location and active spell
--  **/mage debug \<player\>** : Toggle debug output for a specific player
--  **/mage describe \<player\> [spell/data]** : Dump information about a player- spell casts, stored data, etc.
--  **/mage configure \<player\> \<spell/data\> \<value\>** : Set player information, change spell casts, etc
--  **/mage reset \<player\>** : Completely reset all stored data for a player
+-  **/mage check \<玩家\>** : Check permissions for a player given their location and active spell
+-  **/mage debug \<玩家\>** : Toggle debug output for a specific player
+-  **/mage describe \<玩家\> [spell/data]** : Dump information about a player- spell casts, stored data, etc.
+-  **/mage configure \<玩家\> \<spell/data\> \<数值\>** : Set player information, change spell casts, etc
+-  **/mage reset \<玩家\>** : Completely reset all stored data for a player
 
 #### The Cast Command
 
