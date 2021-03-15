@@ -188,17 +188,17 @@ The /wand override command can be used to modify the way a specific wand casts a
 
 
 
-# Make all spells cast by this wand permanent (dangerous!)
+`# Make all spells cast by this wand permanent (dangerous!)`
 
-/wand override bypass_undo true
+`/wand override bypass_undo true`
 
-# Decrease the cooldown on only the blink spell
+`# Decrease the cooldown on only the blink spell`
 
-/wand override blink.cooldown 0
+`/wand override blink.cooldown 0`
 
-# Slow down Magic Missile
+`# Slow down Magic Missile`
 
-/wand override missile.velocity 5
+`/wand override missile.velocity 5`
 
 /mage debug
 
@@ -206,13 +206,13 @@ This will enable debug output for spells cast by the specified player. A number 
 
 
 
-# Toggle debug on/off. 
+`# Toggle debug on/off. `
 
-/mage debug NathanWolf
+`/mage debug NathanWolf`
 
-# Show a ton of information, may flood your chat
+`# Show a ton of information, may flood your chat`
 
-/mage debug NathanWolf 20
+`/mage debug NathanWolf 20`
 
 /mage check
 
