@@ -15,67 +15,43 @@
 -   **/wand organize** : 重构法杖上的技能
 -   **/wand fill** : 把所有已知的（而且有权限的）技能绑定到法杖上面
 -   **/wand remove \<技能名\>** : 清除当前手持法杖上全部技能
--   **/wand configure \<属性\> \<数值\>** : Configure wand
-    properties (see below)
--   **/wand upgrade \<属性\> \<数值\>** : Configure wand
-    properties, but never lower any values (see below)
--   **/wand override \<parameter\> \<数值\>** : Change the way a wand casts a spell
--   **/wand bind** : Bind a wand so that only you can hold it
--   **/wand unbind** : Unbind a wand, including saved backups
--   **/wand save \<名字\>** : Save a wand to a new configuration template
--   **/wand delete \<id\>** : Delete a saved wand template
--   **/wand combine \<法杖\>** : Add a wand template to an existing wand
-    (upgrade it)
--   **/wand add brush \<材质\>** : Add a new material to the
-    currently held wand.
--   **/wand remove brush \<材质\>** : Remove a material from the
-    currently held wand.
--   **/wand name \<名字\>** : Name a wand (note that you can also rename
-    a wand on an anvil)
--   **/wand describe** : List all of a wand's properties, use with "configure"
--   **/wand unlock** : Unlock a locked wand to make it editable. ("/wand
-    configure locked "true to lock)
--   **/wand create** : Create a wand out of the item you are holding
--   **/wand destroy** : Unenchant (**destroy**) the wand you are
-    holding.
--   **/wand duplicate** : Create a copy of the wand you are holding
--   **/wand enchant xp : Add all of your XP levels (consuming the
-    XP) to your wand. Can be used in command blocks for a leveling
-    system.**
--   **/wandp \<玩家\> \<etc...\>** : Use /wand commands on a specific
-    player.
+-   **/wand configure \<属性\> \<数值\>** : 编辑法杖的可配置项(详见下文)
+-   **/wand upgrade \<属性\> \<数值\>** : 编辑法杖的可配置项，但是不会降低任何数值（见下文）
+-   **/wand override \<参数\> \<数值\>** : 修改法杖释放技能的方式
+-   **/wand bind** : 绑定法杖，这样就只有你自己才能用了
+-   **/wand unbind** : 取消绑定, 包括已经保存的备份
+-   **/wand save \<名字\>** : 储存法杖并添加到新配置模板
+-   **/wand delete \<id\>** : 删除一个法杖模版
+-   **/wand combine \<法杖\>** : 向现有的模版套入新的法杖(更新覆盖)
+-   **/wand add brush \<材质\>** : 添加当前手持法杖的新材质
+-   **/wand remove brush \<材质\>** : 移除当前手持法杖的一个材质
+-   **/wand name \<名字\>** : 命名法杖(你也可以通过铁砧改名)
+-   **/wand describe** : 列出法杖的所有配置项，与 "configure"一同使用
+-   **/wand unlock** : 解锁一个锁定的法杖，以便于编辑 ("/wand configure locked "可以锁定)
+-   **/wand create** : 基于你手持的物品创建一个新法杖
+-   **/wand destroy** : 取消手持法杖的附带效果 (**相当于摧毁**) 
+-   **/wand duplicate** : 创建一个你手上法杖的副本
+-   **/wand enchant xp : 提升你所有的XP等级(消耗XP)到法杖。可通过命令方块制作一个升级系统**
+-   **/wandp \<玩家\> \<...\>** : 这样就可以使用/wand 系命令来指定玩家使用/wand命令了
 
-Wand configuration parameters for "configure" and "upgrade":
+用于配置和升级的法杖可用的参数Wand configuration parameters for "configure" and "upgrade":
 
-[Detailed wand configuration reference](WandParameters)
+[法杖参数](https://github.com/elBukkit/MagicPlugin/wiki/WandParameters)
 
-#### The mgive Command
+#### The mgive Command Mgive命令
 
-The /mgive command works a lot like the vanilla and Esssentials /give
-commands. It can be used to give any item to any player, including Magic
-items like wands, spells and upgrades. It can also be used to give XP to
-players, which currently may be needed as a work-around to wands
-blocking XP given by the /xp command.
+/mgive 命令运作时类似于原版或Ess的/give命令。可以通过这一命令给予玩家任何物品，包括魔法物品如法杖、技能或升级。同样地，可以给予玩家XP, 同时这个命令或许还可以解决/xp命令的无效故障
 
--   **/mgive [player] \<物品\> [数量]** : The general, flexible format
-    of the command. The "item" is the only required parameter.
--   **/mgive NathanWolf** elder : Give NathanWolf an Elder Wand
--   **/mgive NathanWolf** sp 100 : Give NathanWolf 100 Skill Points
--   **/mgive NathanWolf** sp:100 : Give NathanWolf an item worth 100 Skill Points
--   **/mgive fling 32** : Give yourself 32 "fling" spells. Spells will
-    stack, and can be placed in chests or given to players.
--   **/mgive NathanWolf xp 200** : Give NathanWolf 200 XP, which will
-    work even if he is holding a wand.
--   **/mgive NathanWolf gold\_nugget 32** : Give NathanWolf 32 gold
-    nuggets. Item format must follow Bukkit's Material enum.
--   **/mgive spell:wolf** : Give yourself the "wolf" spell. The
-    "spell:", "wand:", and "upgrade:" prefixes can be used to
-    differentiate between items with the same name.
--   **/mgive book:engineering** : The "book:\<category\>" item will
-    create a "Spell Book" containing all the spells in that category,
-    with lore and costs descriptions.
--   **/mgive book:all** : Give a "master" spellbook that contains all
-    spells, organized by category.
+-   **/mgive [玩家] \<物品\> [数量]** : 最基本的命令格式。只有物品是必填项
+-   **/mgive [玩家]** elder : 给予[玩家] 一个“Elder”法杖
+-   **/mgive [玩家]** sp 100 : 给予[玩家] 100 技能点
+-   **/mgive [玩家]** sp:100 : 给予[玩家] 一个价值100技能点的物品
+-   **/mgive fling 32** : 给你自己 32次 "fling" 技能的使用权。这个使用权可以堆叠，也可以放到箱子里面或者丢给其他玩家
+-   **/mgive [玩家] xp 200** : 给予 [玩家] 200 XP, 即便他手持着法杖也有效
+-   **/mgive [玩家] gold\_nugget 32** : 给予 [玩家] 32 金粒。物品格式必须遵从Bukkit's材质
+-   **/mgive spell:wolf** :给你自己"wolf" 法术。“spell:”、“wand:”、“upgrade:”这类前缀可用来区分同名项
+-   **/mgive book:engineering** : "book:\<类别\>" 的物品将会创建一本技能书，所有属于这一类别的技能都会被囊括在内，同时标明Lore和消耗
+-   **/mgive book:all** : 创建一本无所不能的技能书，按技能排列、囊括全部的技能
 
 #### The /mmob command
 
@@ -164,9 +140,9 @@ The /wand override command can be used to modify the way a specific wand casts a
 This will enable debug output for spells cast by the specified player. A number can be provided to increase level of detail of output.
 ```
 # Toggle debug on/off. 
-/mage debug NathanWolf
+/mage debug [玩家]
 # Show a ton of information, may flood your chat
-/mage debug NathanWolf 20
+/mage debug [玩家] 20
 ```
 
 #### **/mage check**
