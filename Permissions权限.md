@@ -1,55 +1,55 @@
-# Permissions
+# Permissions 欺压百姓
 
-Most permissions in Magic are to allow access to commands, and (with a few exceptions) should only be given to mods or admins.
+大多数Magic的权限都可以用于命令的使用，除少数只应该给管理员使用
 
 
-## Quick Run-Down
+## 快速入门
 
-Most commonly, mods and admins should have the following permissions to have access to all Magic commands and items:
+通常情况下，管理员最好拥有以下权限以使用Magic所有的命令和物品:
 
 ```
 Magic.commands.*
 Magic.create.*
 ```
 
-Magic.* is _not_ a good idea, there are many permissions used for bypass or other features that you probably don't want on all the time. It's better to op yourself if you need to bypass!
+Magic.*  _绝不是_ 一个合适的权限, 有许多权限需要适用于跳过检测或其他的功能，当然了我们不一定一直都要使用这些功能。如果你要跳过一些技能检测的话，给自己OP未尝不是一个更好的选择
 
-Players should not need any special permissions. See below for more info.
+玩家不必要有什么特殊的权限，见下文详解。
 
-## Player Permissions
+## Player Permissions 玩家权限
 
-**By default, all players have access to the wand and all spells**. 
-This can be limited by negating the following permission nodes:
+**默认地，所有玩家都有权使用法杖和所有法术**. 
+很容易，你可以通过给玩家负权限以限制:
 
-* -Magic.wand.use : Player may not use a wand
-* -Magic.use.\<wandname\> : Player may not use a specific wand or magic item
-* -Magic.wand.craft : Player may not craft a wand
-* -Magic.cast.* : Player may not cast any spells
-* Magic.cast.\<spellname\> : Player can cast a specific spell
+* -Magic.wand.use : 玩家不能使用法杖
+* -Magic.use.\<wandname\> : 玩家不能使用指定的法杖或魔法物品
+* -Magic.wand.craft : 玩家不能合成法杖
+* -Magic.cast.* : 玩家不能释放任何一个法术
+* Magic.cast.\<spellname\> : 玩家可以释放某一法术
 
-**By default, players have access to no commands**. 
-Magic command permissions follow the format "Magic.commands.\<command\>.\<subcommand\>". For example:
+**默认地,玩家是不能使用任何命令的(只能通过法杖一类释放了)**. 
+Magic的权限遵从格式： "Magic.commands.\<命令\>.\<子命令\>". 例如:
 
-* Magic.commands.mskills : Player can use the /mskills skill selector
-* Magic.commands.spells : Player can use /spells
+* Magic.commands.mskills : 玩家可以使用/mskills 技能选择器
+* Magic.commands.spells : 玩家可以使用/spells 命令
 
-## Mod and Admin Permissions
+## Mod and Admin Permissions 管理员的权限
 
-You may also wish to limit which items and wands are available to mods with the /wand and mgive command. By default if they have the commands they can use them to spawn any item.
+可能也需要限制一些物品或法杖不让管理员使用，默认情况下他们的确可以通过命令生成任何物品
 
-* Magic.commands.mgive : Player may spawn items and wands
-* Magic.commands.wand : Player may spawn only wands
-* -Magic.create.* : Player may not spawn any items or wands
-* Magic.create.wand : Player may spawn the wand "wand"
-* Magic.create.battle : Player may spawn the wand "battle"
-* Magic.create.stone : Player may spawn stone blocks
-* Magic.create.hylian_shield : Player may spawn the hylian_shield item
+* Magic.commands.mgive : 可以生成物品或法杖
+* Magic.commands.wand :  只可以生成法杖
+* -Magic.create.* :  不可以生成物品或法杖
+* Magic.create.wand : 可以生成法杖名"wand"
+* Magic.create.battle : 可以生成法杖名"battle"
+* Magic.create.stone : 可以生成石头
+* Magic.create.hylian_shield : 可以生成 hylian_shield（海拉尔之盾，不知道是玩塞尔达的梗还是Mod物品名） 物品
 
-## Bypass Permissions
+## Bypass Permissions 跳过权限
 
-There are several permissions that ops have by default that will let them bypass restrictions:
+下面的权限默认OP有，可以跳过许多种检测:
 
-* Magic.bypass : The player may bypass most restriction checks.
+* Magic.bypass : 跳过大部分的限制检测
 * Magic.bypass_build : The player may cast spells that are otherwise build-restricted
 * Magic.bypass_break : The player may cast spells that are otherwise break-restricted
 * Magic.bypass_pvp : The player may cast spells that are otherwise PVP-restricted
