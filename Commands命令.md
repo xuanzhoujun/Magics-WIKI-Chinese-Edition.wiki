@@ -53,102 +53,81 @@
 -   **/mgive book:engineering** : "book:\<类别\>" 的物品将会创建一本技能书，所有属于这一类别的技能都会被囊括在内，同时标明Lore和消耗
 -   **/mgive book:all** : 创建一本无所不能的技能书，按技能排列、囊括全部的技能
 
-#### The /mmob command
+#### The /mmob command Mmob指令
 
-Please see the section on [Magic Mobs](MagicMobs) for mmob command reference!
+请参见[MagicMobs](https://github.com/elBukkit/MagicPlugin/wiki/MagicMobs)部分!
 
-#### The /mitem command
+#### The /mitem command Mitem指令
 
-Please see the section on [Custom Items](CustomItems) for mitem command reference!
+请参见[CustomItems](https://github.com/elBukkit/MagicPlugin/wiki/CustomItems)部分
 
-#### Utility Commands
+#### Utility Commands 实用命令
 
--   **/magic load** : Reload config files, update spell configurations.
--   **/magic save** : Force saving of player data. Also saves other
-    data, like lost wands and image maps.
--   **/magic commit** : Commit all changes (like casting "Commit" on all
-    players)
--   **/magic cancel** : Cancel all in-progress construction batches.
--   **/magic list [wands | automata | maps | tasks] \<玩家\>** : List
-    all lost wands, maps or automata. The "tasks" parameter can be used
-    to check for runaway tasks in any plugin.
--   **/magic clean \<玩家\>** : Clear unowned lost wands, or a
-    specific player's lost wands.
--   **/magic clean ALL** : Clear all wands from all worlds.
--   **/spells** : Lists all spells that a player knows about. A player
-    may view detailed information about any spells they have permission
-    to cast. This command is safe to give to players, though it removes
-    some of the *mystery*. Players can see the same information in-game
-    about spells they have on their wands (via the lore tooltips).
+-   **/magic load** : 重载配置文件，包括技能的配置
+-   **/magic save** : 强制储存一次玩家数据、其他数据（如遗失的法杖或图片地图）
+-   **/magic commit** : 提交所有的更改 (相当于对所有玩家都使用一次"Commit"技能)
+-   **/magic cancel** : 【取消所有的制作中的？？】Cancel all in-progress construction batches.
+-   **/magic list [wands | automata | maps | tasks] \<玩家\>** : 列出所有遗失的法杖、地图或自动装置(可能这个词不准确)。"tasks"模式则可以检测所有运行中的失效插件任务
+-   **/magic clean \<玩家\>** : 清除玩家未拥有的的遗失的法杖
+-   **/magic clean ALL** : 清除所有世界的所有法杖
+-   **/spells** : 列出玩家已知的全部技能。玩家可以查看他们有权限释放的的所有法术的详细信息。虽然已经移除了一些奇异的的东西，此命令仍可安全给予玩家。玩家可以看到有关法杖上技能的信息，和游戏里面看到的一样（譬如通过Lore Tooltips展示）
 
-#### The Mage Command
+#### The Mage Command Mage命令
 
-The mage command can be used to check or modify specific player informatino.
+此类命令可以检查或修改玩家的数据(_Information_)
 
--  **/mage check \<玩家\>** : Check permissions for a player given their location and active spell
--  **/mage debug \<玩家\>** : Toggle debug output for a specific player
--  **/mage describe \<玩家\> [spell/data]** : Dump information about a player- spell casts, stored data, etc.
--  **/mage configure \<玩家\> \<spell/data\> \<数值\>** : Set player information, change spell casts, etc
--  **/mage reset \<玩家\>** : Completely reset all stored data for a player
+-  **/mage check \<玩家\>** : 检查玩家的权限，展示他们的位置和可用的技能
+-  **/mage debug \<玩家\>** : 切换该玩家的Debug输出模式
+-  **/mage describe \<玩家\> [spell/data]** : 转储玩家的施法信息、存储数据等
+-  **/mage configure \<玩家\> \<spell/data\> \<数值\>** : 设置玩家的某个数据,如修改施法等
+-  **/mage reset \<玩家\>** :完全重设一个玩家所有的存储数据
 
-#### The Cast Command
+#### The Cast Command 施法命令
 
-The **/cast** in-game command is very powerful. It lets you cast any
-spell directly, but (more importantly) it lets you use "command line
-parameters" to play around with the configurable spell system. Many
-spells in Magic are based on the same "building block" spell, using
-parameters. By tweaking those parameters yourself, you can create
-some interesting and powerful spells. A server admin can then make them
-"official" spells by adding them to spells.yml, so players can use the
-new spell on their wands.
+**/cast** 命令在前台游戏中十分有用。可以让你直接释放任何法术，但是它也可以让你使用命令参数制作可配置的法术系统。
+许多法术都需要基于某个法术配合参数。你可以自行调整参数以实现法术的多样化而无需动用后台配置。掌控服务器后台的人可以把配置好的技能储存在spells.yml里(只要放到spells文件夹就可以)，这样玩家就能使用新的法术了。
 
-As an example, the "boom", "kamikazee", "kaboom" and "nuke" spells are
-all variants of "BoomSpell", tweaking the "size" parameter (mainly). A
-"nuke" for instance is "size 20" - want to see what a 10x nuke would
-look like? Try **/cast boom size 200** ... but be forewarned, it's not
-pretty!
+例如"boom", "kamikazee", "kaboom" 和 "nuke" 这几个技能都是"BoomSpell"的迭代或变形产物, 它们的区别可能只是修改了"size"这一个参数而已。譬如"nuke"设置的Size值是20，但是你又想临时把它调大10倍玩玩，那么请使用 **/cast boom size 200** 即可
 
-Parameters to the cast command follow the same name and format as in
-spells.yml, and are passed in pairs - e.g. `/cast <spell> <param>
-<value> <param> <value>`. Browsing through the default spells.yml
-is the best way to get a feel for what your options are.
+在施法命令里面调整的参数和在spells.yml里面的一样，都会对该技能中声明过的全体起效，例如 `/cast <技能名> <参数1> <数值1> <参数2> <数值2>`.浏览起来和spells.yml里面的别无二致，该怎么设置就是什么样的效果
+[更多技能可用参数的细节文档](https://github.com/elBukkit/MagicPlugin/wiki/SpellParameters)
 
-[Detailed spell parameter documentation](https://github.com/elBukkit/MagicPlugin/wiki/SpellParameters)
+### Debugging Utilities Debug实用命令
 
-### Debugging Utilities
-
-While working on new spells, you may find a few useful utilities:
+制作好一个新技能，用/cast命令可以快速释放，上面我们说过了
 
 #### **/cast**
 
-The cast command can be used to quickly try out different parameters for spells. See above.
+cast的命令可以快速检测不同参数的效果，上面也是提过的
 
 #### **/wand override**
 
-The /wand override command can be used to modify the way a specific wand casts a spell. Examples:
+/wand override 命令可用来修改指定法杖释放法术的方式。
+
+例如:
 ```
-# Make all spells cast by this wand permanent (dangerous!)
+# 让所有的法术必须通过下面这个法杖参数释放 (慎用!)
 /wand override bypass_undo true
-# Decrease the cooldown on only the blink spell
+# 只是减少“Blink”法术的冷却时间
 /wand override blink.cooldown 0
-# Slow down Magic Missile
+# 让“Missile”技能的导弹飞行速度降低为5
 /wand override missile.velocity 5
 ```
 
 #### **/mage debug**
 
-This will enable debug output for spells cast by the specified player. A number can be provided to increase level of detail of output.
+此命令会开启指定玩家的Debug输出，后面跟进一个等级数可以调整输出的强度，等级越高输出越详细。
 ```
-# Toggle debug on/off. 
+# 开启或关闭Debug
 /mage debug [玩家]
-# Show a ton of information, may flood your chat
+# 显示一大堆信息,这样做可能会刷屏
 /mage debug [玩家] 20
 ```
 
 #### **/mage check**
 
-Useful for debugging issues with permissions. If a spell seems randomly uncastable by a player, use this command on them while they are holding a wand with that spell active.
+通过权限有效检测问题。如果玩家有时没法施法，用这个命令在他们手持法杖并且技能激活时使用可以查一下原因
 
 #### **/wand save**
 
-If you have created or modified a wand in-game, you can save it to a configuration file. For instance "/wand save awesome" will save the wand in your hand to a new config file in "plugins/Magic/wands/awesome.yml". The wand will be available to spawn as normal using /wand or /mgive.
+如果你在前台游戏新建或者修改了一个法杖，最好保存一下到配置文件里面。"/wand save Test" 就会在"plugins/Magic/wands/Test.yml"路径创建一个新的法杖模版文件。这个新的法杖当然可以使用/wand或者/mgive召唤出来
