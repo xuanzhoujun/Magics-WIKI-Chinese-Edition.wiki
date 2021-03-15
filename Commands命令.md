@@ -201,10 +201,11 @@ This will enable debug output for spells cast by the specified player. A number 
 
 
 
-`# Toggle debug on/off. `
-`/mage debug NathanWolf`
-`# Show a ton of information, may flood your chat`
-`/mage debug NathanWolf 20`
+`# Toggle debug on/off. 
+
+/mage debug NathanWolf
+# Show a ton of information, may flood your chat
+/mage debug NathanWolf 20`
 
 /mage check
 
