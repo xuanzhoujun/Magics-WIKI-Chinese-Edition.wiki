@@ -1,4 +1,4 @@
-# Basics
+# 基础界面
 
 * [Home](https://github.com/xuanzhoujun/Magics-WIKI-Chinese-Edition/wiki)
 * [FAQ](https://github.com/xuanzhoujun/Magics-WIKI-Chinese-Edition/wiki/FAQ-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98-&-Support-%E5%B8%AE%E5%8A%A9%E7%95%8C%E9%9D%A2)
@@ -12,7 +12,7 @@
 * [Messages and Languages](https://github.com/xuanzhoujun/Magics-WIKI-Chinese-Edition/wiki/Messages-%E8%AF%AD%E8%A8%80)
 * [Vanity Items](https://github.com/xuanzhoujun/Magics-WIKI-Chinese-Edition/wiki/Vanity-Items-%E9%85%B7%E7%82%AB%E7%89%A9%E5%93%81)
 
-# Advanced Setup
+# 高级设置
 
 * [NPCs](NPC)
 * [Automatic Blocks](AutomaticBlocks)
@@ -23,7 +23,7 @@
 * [Skript](Skript)
 * [Regions](Regions)
 
-# Spell Creation
+# 技能创建
 
 * [Custom Spells](Custom-Spells)
 * [EffectLib for Fancy Effects](EffectLib)
@@ -32,14 +32,14 @@
 * [Attributes](Attributes)
 * [Custom Shops](Shops)
 
-# Resource Pack
+# 资源包
 
 * [Customizing](ResourcePack#customizing)
 * [Merging](ResourcePack#merging)
 * [Custom Icons](Icons)
 * [Using Skulls for Icons](CustomSkulls)
 
-# Servers and Plugins
+# 服务器与插件
 
 * [Incompatible Plugins](Incompatible)
 * [Servers Using Magic](Servers)
