@@ -1,7 +1,7 @@
 # Basics
 
 * [Home](https://github.com/xuanzhoujun/Magics-WIKI-Chinese-Edition/wiki)
-* [FAQ](FAQ 常见问题 & Support 帮助界面)
+* [FAQ 常见问题 & Support 帮助界面](FAQ 常见问题 & Support 帮助界面)
 * [Support](Support)
 * [Progression](Progression)
 * [Spell Points](SpellPoints)
